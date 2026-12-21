@@ -25,4 +25,6 @@
 #include <unordered_map>
 #include <vector>
 
+using namespace std::literals;
+
 namespace logger = SKSE::log;
