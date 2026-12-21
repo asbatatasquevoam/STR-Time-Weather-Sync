@@ -4,6 +4,13 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue [Semantic Versioning 2.0.0](https://semver.org/lang/pt-BR/).
 
+## [0.1.2-alpha.1] - 2026-12-21
+
+### Corrigido
+- **Erro `REL/Relocation.h(1115): failed to open address library file` no Skyrim SE `1.7.104` (SKSE `2.3.1`):** migrado o build do port legado do `vcpkg-colorglass` para o **`alandtse/CommonLibSSE-NG v22.2.0`**, adicionando suporte nativo ao Address Library `versionlib-1-7-104-0.bin` (mantendo compatibilidade com `1.6.1170` e `1.5.97`).
+
+---
+
 ## [0.1.1-alpha.1] - 2026-12-21
 
 ### Adicionado

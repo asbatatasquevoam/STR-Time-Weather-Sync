@@ -1,5 +1,5 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-    <moduleName>STR Time &amp; Weather Sync (v0.1.1-alpha.1)</moduleName>
+    <moduleName>STR Time &amp; Weather Sync (v0.1.2-alpha.1)</moduleName>
 
     <requiredInstallFiles>
         <folder source="core\SKSE" destination="SKSE" priority="0" />
