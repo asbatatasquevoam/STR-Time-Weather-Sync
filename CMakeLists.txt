@@ -1,10 +1,9 @@
 cmake_minimum_required(VERSION 3.24)
 
-# Single source of truth for Semantic Versioning (e.g. 0.1.0-alpha.1)
+# Single source of truth for Semantic Versioning (e.g. 0.1.2-alpha.1)
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" RAW_VERSION)
 string(STRIP "${RAW_VERSION}" FULL_SEMVER)
 
-# Extract numeric MAJOR.MINOR.PATCH and optional prerelease suffix
 string(REGEX MATCH "^([0-9]+)\\.([0-9]+)\\.([0-9]+)(-([0-9A-Za-z\\.\\-]+))?$" VERSION_MATCH "${FULL_SEMVER}")
 if(NOT VERSION_MATCH)
     message(FATAL_ERROR "Invalid SemVer in VERSION file: '${FULL_SEMVER}'")
@@ -27,9 +26,11 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+# Use upstream alandtse/CommonLibSSE-NG (v22.2.0+) with full Skyrim 1.7.104 + Address Library support
+set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
+add_subdirectory(extern/CommonLibSSE-NG EXCLUDE_FROM_ALL)
+include(extern/CommonLibSSE-NG/cmake/CommonLibSSE.cmake)
 
-find_package(CommonLibSSE CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
 
 configure_file(
