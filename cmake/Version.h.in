@@ -1,0 +1,14 @@
+#pragma once
+
+#include <cstdint>
+#include <string_view>
+
+namespace STRWeatherSync::Version {
+    inline constexpr std::uint16_t kMajor = @MOD_VERSION_MAJOR@;
+    inline constexpr std::uint16_t kMinor = @MOD_VERSION_MINOR@;
+    inline constexpr std::uint16_t kPatch = @MOD_VERSION_PATCH@;
+    inline constexpr std::string_view kPrerelease = "@MOD_VERSION_PRERELEASE@";
+    inline constexpr std::string_view kFullString = "@FULL_SEMVER@";
+    inline constexpr std::string_view kPluginName = "@PROJECT_NAME@";
+    inline constexpr std::uint16_t kProtocolVersion = @MOD_PROTOCOL_VERSION@;
+}

@@ -1,0 +1,60 @@
+name: Build STR Time & Weather Sync
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read SemVer version
+        id: version
+        shell: pwsh
+        run: |
+          $ver = (Get-Content -Raw VERSION).Trim()
+          echo "semver=$ver" >> $env:GITHUB_OUTPUT
+
+      - name: Setup MSVC Developer Environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Configure with CMake + vcpkg
+        shell: pwsh
+        run: |
+          cmake --preset release
+
+      - name: Build SKSE Plugin DLL
+        shell: pwsh
+        run: |
+          cmake --build --preset release
+
+      - name: Package MO2-ready ZIP
+        shell: pwsh
+        run: |
+          $ver = "${{ steps.version.outputs.semver }}"
+          $stage = "dist-packages/stage"
+          New-Item -ItemType Directory -Force -Path "$stage/SKSE/Plugins" | Out-Null
+          Copy-Item "build/release/STRTimeWeatherSync.dll" "$stage/SKSE/Plugins/"
+          if (Test-Path "build/release/STRTimeWeatherSync.pdb") {
+            Copy-Item "build/release/STRTimeWeatherSync.pdb" "$stage/SKSE/Plugins/"
+          }
+          Copy-Item "dist/SKSE/Plugins/STRTimeWeatherSync.ini" "$stage/SKSE/Plugins/"
+          Copy-Item "README.md" "$stage/"
+          Copy-Item "CHANGELOG.md" "$stage/"
+          Compress-Archive -Path "$stage/*" -DestinationPath "dist-packages/STRTimeWeatherSync-v$ver.zip" -Force
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: STRTimeWeatherSync-v${{ steps.version.outputs.semver }}
+          path: dist-packages/STRTimeWeatherSync-v*.zip
