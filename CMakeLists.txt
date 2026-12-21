@@ -63,6 +63,7 @@ set(SOURCES
 add_commonlibsse_plugin(
     ${PROJECT_NAME}
     AUTHOR "STR Time & Weather Sync Contributors"
+    MINIMUM_SKSE_VERSION 0.0.0.0
     SOURCES ${SOURCES}
 )
 
