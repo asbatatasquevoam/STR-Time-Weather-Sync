@@ -1,9 +1,5 @@
 #pragma once
 
-// Winsock2 MUST be included before any Windows / CommonLibSSE headers
-#include <winsock2.h>
-#include <ws2tcpip.h>
-
 #include <RE/Skyrim.h>
 #include <SKSE/SKSE.h>
 
@@ -20,6 +16,7 @@
 #include <filesystem>
 #include <format>
 #include <fstream>
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <string>
