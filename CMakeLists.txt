@@ -63,8 +63,6 @@ set(SOURCES
 add_commonlibsse_plugin(
     ${PROJECT_NAME}
     AUTHOR "STR Time & Weather Sync Contributors"
-    NAME "${PROJECT_NAME}"
-    VERSION ${PROJECT_VERSION}
     SOURCES ${SOURCES}
 )
 
