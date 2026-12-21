@@ -297,12 +297,12 @@ namespace STRWeatherSync {
             targetLast = _resolver.ResolveForm<RE::TESWeather>(snap.lastWeather);
         }
 
-        const bool weatherMismatch = (sky->currentWeather != targetCurrent);
+        const bool weatherMismatch = (sky->currentWeather != targetCurrent) || (sky->overrideWeather != targetCurrent);
         if (weatherMismatch || isReapply) {
-            // ForceWeather loads precipitation, sound, and cloud assets cleanly
-            sky->ForceWeather(targetCurrent, false);
+            // override=true locks weather against local TESRegion and STR's native Party Leader sync
+            sky->ForceWeather(targetCurrent, true);
             if (_config.debugLogging) {
-                logger::debug("Applied weather {}:0x{:X} (pct={:.2f}, reapply={}).",
+                logger::debug("Locked weather {}:0x{:X} (pct={:.2f}, reapply={}).",
                     snap.currentWeather.PluginView(), snap.currentWeather.localFormId,
                     snap.currentWeatherPct, isReapply);
             }
@@ -314,6 +314,8 @@ namespace STRWeatherSync {
                 sky->lastWeather = targetLast;
                 sky->currentWeatherPct = std::clamp(snap.currentWeatherPct, 0.0f, 1.0f);
             } else {
+                // Explicitly clear lastWeather so dark/previous weather cloud layers do not bleed through
+                sky->lastWeather = nullptr;
                 sky->currentWeatherPct = 1.0f;
             }
         }

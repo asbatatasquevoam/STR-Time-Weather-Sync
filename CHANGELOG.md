@@ -4,6 +4,14 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue [Semantic Versioning 2.0.0](https://semver.org/lang/pt-BR/).
 
+## [0.1.3-alpha.1] - 2026-12-21
+
+### Corrigido
+- **Dessincronia de nuvens/clima escuro no Client:** alterado `Sky::ForceWeather` para `override = true` (travando `overrideWeather` contra interferência de `TESRegion` e do Weather Sync nativo do Party Leader no Skyrim Together Reborn).
+- **Resíduo de clima anterior no blend:** limpeza explícita de `sky->lastWeather = nullptr` quando `currentWeatherPct >= 0.995f`, evitando que camadas de nuvens escuras de tempestades anteriores continuem misturadas no céu e no ENB Helper.
+
+---
+
 ## [0.1.2-alpha.1] - 2026-12-21
 
 ### Corrigido

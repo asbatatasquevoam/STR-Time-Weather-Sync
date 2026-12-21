@@ -2,7 +2,7 @@
 
 Plugin **SKSE** standalone (`STRTimeWeatherSync.dll`) para **Skyrim Together Reborn** que sincroniza tempo, calendário, clima e transições de clima entre jogadores — garantindo que todos com o mesmo mod de clima e o mesmo preset de **ENB** vejam o mesmo visual em tempo real, de forma **Plug & Play via ZeroTier / LAN**.
 
-> **Status:** `v0.1.2-alpha.1` (Pre-release com instalador FOMOD — protocolo `v2`)
+> **Status:** `v0.1.3-alpha.1` (Pre-release com instalador FOMOD — protocolo `v2`)
 
 ---
 
@@ -32,7 +32,7 @@ Plugin **SKSE** standalone (`STRTimeWeatherSync.dll`) para **Skyrim Together Reb
 
 ## Instalação Plug & Play (MO2 + FOMOD)
 
-1. Baixe `STRTimeWeatherSync-v0.1.2-alpha.1.zip` na página de [Releases](https://github.com/asbatatasquevoam/STR-Time-Weather-Sync/releases).
+1. Baixe `STRTimeWeatherSync-v0.1.3-alpha.1.zip` na página de [Releases](https://github.com/asbatatasquevoam/STR-Time-Weather-Sync/releases).
 2. Instale o `.zip` no **Mod Organizer 2** — o assistente **FOMOD** abrirá automaticamente perguntando:
    - **Tela 1 — Papel na Sessão:**
      - **Auto — Plug & Play via ZeroTier (Recomendado):** se `SkyrimTogetherServer.exe` estiver aberto no PC, inicia como **Host**; caso contrário, inicia como **Player (Client)** e descobre o IP do Host automaticamente no ZeroTier via UDP broadcast (`10579`). No single-player fica em standby sem alterar o jogo.
