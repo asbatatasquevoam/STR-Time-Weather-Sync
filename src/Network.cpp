@@ -13,7 +13,7 @@ namespace STRWeatherSync {
     std::string UdpTransport::FormatAddr(const sockaddr_in& addr) {
         char ipBuf[INET_ADDRSTRLEN]{};
         inet_ntop(AF_INET, &addr.sin_addr, ipBuf, sizeof(ipBuf));
-        return fmt::format("{}:{}", ipBuf, ntohs(addr.sin_port));
+        return std::format("{}:{}", ipBuf, ntohs(addr.sin_port));
     }
 
     bool UdpTransport::Start(const Config& config) {
