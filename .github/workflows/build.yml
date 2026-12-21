@@ -85,17 +85,27 @@ jobs:
           }
           exit $code
 
-      - name: Package MO2-ready Installer ZIP
+      - name: Package MO2-ready FOMOD Installer ZIP
         shell: pwsh
         run: |
           $ver = "${{ steps.version.outputs.semver }}"
           $stage = "dist-packages/stage"
-          New-Item -ItemType Directory -Force -Path "$stage/SKSE/Plugins" | Out-Null
-          New-Item -ItemType Directory -Force -Path "$stage/Tools" | Out-Null
+          if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
+          New-Item -ItemType Directory -Force -Path "$stage/fomod" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$stage/core/SKSE/Plugins" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$stage/presets/auto" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$stage/presets/host" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$stage/presets/client" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$stage/options/tools" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$stage/options/debug" | Out-Null
 
-          Copy-Item "build/release/STRTimeWeatherSync.dll" "$stage/SKSE/Plugins/"
-          Copy-Item "dist/SKSE/Plugins/STRTimeWeatherSync.ini" "$stage/SKSE/Plugins/"
-          Copy-Item "scripts/allow_firewall_udp.ps1" "$stage/Tools/"
+          Copy-Item "dist/fomod/*" "$stage/fomod/"
+          Copy-Item "build/release/STRTimeWeatherSync.dll" "$stage/core/SKSE/Plugins/"
+          Copy-Item "dist/presets/auto/STRTimeWeatherSync.ini" "$stage/presets/auto/"
+          Copy-Item "dist/presets/host/STRTimeWeatherSync.ini" "$stage/presets/host/"
+          Copy-Item "dist/presets/client/STRTimeWeatherSync.ini" "$stage/presets/client/"
+          Copy-Item "scripts/allow_firewall_udp.ps1" "$stage/options/tools/"
+          Copy-Item "dist/options/debug/STRTimeWeatherSync_Debug.flag" "$stage/options/debug/"
           Copy-Item "README.md" "$stage/"
           Copy-Item "CHANGELOG.md" "$stage/"
 

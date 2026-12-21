@@ -49,16 +49,22 @@ namespace STRWeatherSync {
 
     Config Config::LoadFromFile(const std::filesystem::path& path) {
         Config cfg{};
+
+        // Optional FOMOD debug flag file
+        const auto debugFlagPath = path.parent_path() / "STRTimeWeatherSync_Debug.flag";
+        if (std::filesystem::exists(debugFlagPath)) {
+            cfg.debugLogging = true;
+        }
+
         std::ifstream file(path);
         if (!file.is_open()) {
-            logger::warn("Config file not found at '{}'. Using defaults (Mode=Disabled).", path.string());
+            logger::warn("Config file not found at '{}'. Using Plug & Play defaults (Mode=Auto).", path.string());
             return cfg;
         }
 
         std::string section;
         std::string line;
         while (std::getline(file, line)) {
-            // Strip inline comments
             if (const auto semi = line.find(';'); semi != std::string::npos) {
                 line.erase(semi);
             }
@@ -85,17 +91,23 @@ namespace STRWeatherSync {
                     const auto low = ToLower(val);
                     if (low == "host") cfg.mode = SyncMode::Host;
                     else if (low == "client") cfg.mode = SyncMode::Client;
+                    else if (low == "auto") cfg.mode = SyncMode::Auto;
                     else cfg.mode = SyncMode::Disabled;
                 } else if (key == "bindaddress") {
                     cfg.bindAddress = val;
                 } else if (key == "hostip") {
-                    cfg.hostIP = val;
+                    const auto low = ToLower(val);
+                    cfg.hostIP = (low == "auto") ? "" : val;
+                } else if (key == "autodiscoverhost") {
+                    cfg.autoDiscoverHost = ParseBool(val, cfg.autoDiscoverHost);
                 } else if (key == "port") {
                     cfg.port = static_cast<std::uint16_t>(std::clamp<std::uint32_t>(ParseUInt(val, cfg.port), 1024, 65535));
                 } else if (key == "syncintervalms") {
                     cfg.syncIntervalMs = std::clamp<std::uint32_t>(ParseUInt(val, cfg.syncIntervalMs), 100, 10000);
                 } else if (key == "clientheartbeatms") {
                     cfg.clientHeartbeatMs = std::clamp<std::uint32_t>(ParseUInt(val, cfg.clientHeartbeatMs), 500, 10000);
+                } else if (key == "discoveryintervalms") {
+                    cfg.discoveryIntervalMs = std::clamp<std::uint32_t>(ParseUInt(val, cfg.discoveryIntervalMs), 1000, 15000);
                 } else if (key == "peertimeoutms") {
                     cfg.peerTimeoutMs = std::clamp<std::uint32_t>(ParseUInt(val, cfg.peerTimeoutMs), 3000, 60000);
                 }
@@ -112,7 +124,7 @@ namespace STRWeatherSync {
                 else if (key == "ignoredriftminutes") cfg.ignoreDriftMinutes = std::clamp(ParseFloat(val, cfg.ignoreDriftMinutes), 0.05f, 10.0f);
                 else if (key == "maxsofttimescalemultiplier") cfg.maxSoftTimeScaleMultiplier = std::clamp(ParseFloat(val, cfg.maxSoftTimeScaleMultiplier), 1.05f, 5.0f);
             } else if (section == "logging") {
-                if (key == "debuglogging") cfg.debugLogging = ParseBool(val, cfg.debugLogging);
+                if (key == "debuglogging") cfg.debugLogging = cfg.debugLogging || ParseBool(val, false);
             }
         }
 

@@ -9,17 +9,20 @@ namespace STRWeatherSync {
     enum class SyncMode : std::uint8_t {
         Disabled = 0,
         Host = 1,
-        Client = 2
+        Client = 2,
+        Auto = 3
     };
 
     struct Config {
         // [Network]
-        SyncMode mode{ SyncMode::Disabled };
+        SyncMode mode{ SyncMode::Auto };
         std::string bindAddress{ "0.0.0.0" };
-        std::string hostIP{ "127.0.0.1" };
+        std::string hostIP{ "" };
+        bool autoDiscoverHost{ true };
         std::uint16_t port{ 10579 };
         std::uint32_t syncIntervalMs{ 500 };
         std::uint32_t clientHeartbeatMs{ 2000 };
+        std::uint32_t discoveryIntervalMs{ 2000 };
         std::uint32_t peerTimeoutMs{ 15000 };
 
         // [Sync]
@@ -32,8 +35,6 @@ namespace STRWeatherSync {
         bool reapplyOnCellLoad{ true };
 
         // [Time]
-        // Drift below this (in-game minutes) uses smooth timescale nudging;
-        // drift above this snaps GameHour directly.
         float softSyncThresholdMinutes{ 5.0f };
         float ignoreDriftMinutes{ 0.35f };
         float maxSoftTimeScaleMultiplier{ 2.0f };

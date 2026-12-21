@@ -20,7 +20,8 @@ namespace STRWeatherSync {
             return;
         }
 
-        if (_config.mode == SyncMode::Client && _config.reapplyOnCellLoad) {
+        const auto effectiveMode = _transport.GetEffectiveMode();
+        if (effectiveMode == SyncMode::Client && _config.reapplyOnCellLoad) {
             if (auto* events = RE::ScriptEventSourceHolder::GetSingleton()) {
                 events->AddEventSink<RE::TESCellFullyLoadedEvent>(this);
             }
@@ -29,7 +30,7 @@ namespace STRWeatherSync {
         _running.store(true);
         _schedulerThread = std::thread(&SkySyncManager::SchedulerLoop, this);
         logger::info("SkySyncManager initialized in {} mode.",
-            _config.mode == SyncMode::Host ? "HOST" : "CLIENT");
+            effectiveMode == SyncMode::Host ? "HOST" : "CLIENT");
     }
 
     void SkySyncManager::Shutdown() {
@@ -46,7 +47,7 @@ namespace STRWeatherSync {
 
     void SkySyncManager::OnGameLoaded() {
         _resolver.ClearCache();
-        if (_config.mode == SyncMode::Client) {
+        if (_transport.GetEffectiveMode() == SyncMode::Client) {
             _pendingReapply.store(true);
         }
     }
@@ -62,7 +63,7 @@ namespace STRWeatherSync {
 
     void SkySyncManager::SchedulerLoop() {
         while (_running.load()) {
-            const auto sleepMs = (_config.mode == SyncMode::Host)
+            const auto sleepMs = (_transport.GetEffectiveMode() == SyncMode::Host)
                 ? std::min<std::uint32_t>(_config.syncIntervalMs, 250)
                 : 150u;
 
@@ -89,9 +90,10 @@ namespace STRWeatherSync {
             return;
         }
 
-        if (_config.mode == SyncMode::Host) {
+        const auto effectiveMode = _transport.GetEffectiveMode();
+        if (effectiveMode == SyncMode::Host) {
             RunHostTick();
-        } else if (_config.mode == SyncMode::Client) {
+        } else if (effectiveMode == SyncMode::Client) {
             const bool forceReapply = _pendingReapply.exchange(false);
             RunClientTick(forceReapply);
         }

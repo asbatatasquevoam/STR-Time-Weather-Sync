@@ -4,23 +4,25 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue [Semantic Versioning 2.0.0](https://semver.org/lang/pt-BR/).
 
+## [0.1.1-alpha.1] - 2026-12-21
+
+### Adicionado
+- **Instalador FOMOD interativo para Mod Organizer 2** (`fomod/info.xml` + `fomod/ModuleConfig.xml`): ao instalar o `.zip` no MO2, o assistente pergunta automaticamente o papel do jogador (**Auto Plug & Play**, **Host** ou **Player/Client**) e opções extras (**Script de Firewall UDP 10579** e **Debug Logging**), eliminando a necessidade de editar `.ini` manualmente.
+- **Modo `Auto` (Plug & Play):** detecta automaticamente se `SkyrimTogetherServer.exe` está em execução no PC para iniciar como **Host**; caso contrário, inicia como **Client** com auto-descoberta ativada.
+- **Auto-descoberta de Host na LAN / ZeroTier (Protocolo `v2`):** novos pacotes `DiscoverHost` e `HostAnnounce` enviados por broadcast direcionado para todas as sub-redes IPv4 ativas do Windows (incluindo a interface virtual do ZeroTier via `iphlpapi`), permitindo que os Players encontrem o Host automaticamente sem digitar IP.
+- **Re-descoberta automática:** se o Host ficar offline ou mudar de sessão, os Clients retomam a busca automaticamente e ficam em standby silencioso durante o single-player.
+- **Ativação de Debug via flag (`STRTimeWeatherSync_Debug.flag`):** permite habilitar logs detalhados direto pelo FOMOD sem alterar o `.ini`.
+
+### Alterado
+- Protocolo binário atualizado de `v1` para `v2` (requer que Host e Clients atualizem juntos para `v0.1.1-alpha.1`).
+- Padrão de `Mode` alterado de `Disabled` para `Auto` e `HostIP` para `auto`.
+
+---
+
 ## [0.1.0-alpha.1] - 2026-12-21
 
 ### Adicionado
 - Estrutura inicial do plugin SKSE standalone `STRTimeWeatherSync` usando **CommonLibSSE-NG** (compatível com Skyrim SE/AE `1.6.1170` e `1.7.104` via Address Library).
-- Arquitetura **Host/Client via UDP (Winsock2)** projetada para redes LAN virtuais como **ZeroTier** (porta padrão `10579`, ao lado da porta `10578` do Skyrim Together Reborn).
-- Protocolo binário versionado (`STRW` v1) com handshake `ClientHello`, heartbeat e broadcast de snapshot completo de clima e tempo.
-- Resolvedor de FormID independente de Load Order (`PluginName + LocalFormID`, com suporte a `.esm`, `.esp` e `.esl`/light plugins).
-- Sincronização direta via memória em `RE::Sky` e `RE::Calendar`:
-  - `currentWeather`, `lastWeather` e `currentWeatherPct` (mantendo o blend exato de climas no **ENB Helper SE/Plus**).
-  - `GameHour` com *soft-sync* (ajuste suave de timescale para evitar saltos de sombra no EVLaS) e *hard-sync* para drifts maiores.
-  - `GameYear`, `GameMonth`, `GameDay` e `GameDaysPassed` (mantendo estações do **Cathedral Weathers** e fases da lua do **Moons And Stars** sincronizadas).
-  - `windSpeed` e `windAngle`.
-- Reaplicação automática do estado climático em carregamento de célula (`TESCellFullyLoadedEvent`) e `PostLoadGame`, evitando dessincronia ao sair de interiores.
-- Arquivo de configuração `STRTimeWeatherSync.ini`, script de liberação de firewall (`scripts/allow_firewall_udp.ps1`) e empacotador MO2 (`scripts/build.ps1`).
-- Pipeline de build automático via GitHub Actions (`.github/workflows/build.yml`).
-
-### Limitações Conhecidas (Alpha)
-- Raios procedurais do *Storm Lightning (Minty Lightning 2019)* ainda são locais no cliente.
-- Filtros locais de *Cathedral - Meditation* devem ser configurados igualmente por todos os jogadores (sincronização automática de Globals prevista para `0.2.0-alpha`).
-- O Host precisa estar em um Worldspace exterior para transmitir o estado do céu; transferência automática de autoridade quando o Host entra em interior está prevista para `0.2.0-alpha`.
+- Arquitetura **Host/Client via UDP (Winsock2)** para redes LAN virtuais como **ZeroTier** (porta padrão `10579`).
+- Resolvedor de FormID independente de Load Order (`PluginName + LocalFormID`, com suporte a `.esm`, `.esp` e `.esl`).
+- Sincronização direta via memória em `RE::Sky` e `RE::Calendar`: `currentWeather`, `lastWeather`, `currentWeatherPct` (blend do ENB Helper), `GameHour` com soft/hard-sync, calendário completo, vento e reaplicação automática ao sair de interiores (`TESCellFullyLoadedEvent`).
