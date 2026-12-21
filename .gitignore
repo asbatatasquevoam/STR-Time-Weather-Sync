@@ -1,0 +1,22 @@
+# Build directories
+build/
+out/
+dist-packages/
+vcpkg_installed/
+.vs/
+.vscode/
+
+# Compiled binaries & artifacts
+*.dll
+*.pdb
+*.lib
+*.exp
+*.obj
+*.exe
+*.zip
+*.7z
+
+# Logs & local user overrides
+*.log
+*.user
+CMakeUserPresets.json

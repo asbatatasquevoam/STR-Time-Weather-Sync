@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "str-time-weather-sync",
+  "version-semver": "0.1.0-alpha.1",
+  "description": "Standalone SKSE plugin for synchronized Time, Calendar, Weather, and ENB transitions in Skyrim Together Reborn over LAN/ZeroTier.",
+  "dependencies": [
+    "commonlibsse-ng",
+    "spdlog"
+  ],
+  "builtin-baseline": "0cd8f102740ded67d1f23db399054666f3b95c90"
+}
