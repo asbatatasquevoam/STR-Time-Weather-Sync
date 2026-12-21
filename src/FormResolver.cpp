@@ -23,7 +23,7 @@ namespace STRWeatherSync {
 
     RE::TESForm* FormResolver::ResolveBaseForm(const Protocol::FormRef& ref) {
         const auto plugin = ref.PluginView();
-        const std::string key = fmt::format("{}|{:08X}", plugin, ref.localFormId);
+        const std::string key = std::format("{}|{:08X}", plugin, ref.localFormId);
 
         if (const auto it = _cache.find(key); it != _cache.end()) {
             return it->second;

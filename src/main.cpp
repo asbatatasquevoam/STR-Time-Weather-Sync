@@ -10,7 +10,7 @@ namespace {
             return;
         }
 
-        *logDir /= fmt::format("{}.log", STRWeatherSync::Version::kPluginName);
+        *logDir /= std::format("{}.log", STRWeatherSync::Version::kPluginName);
         auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(logDir->string(), true);
         auto log = std::make_shared<spdlog::logger>("global log", std::move(sink));
 
