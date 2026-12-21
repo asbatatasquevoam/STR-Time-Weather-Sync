@@ -74,6 +74,10 @@ jobs:
               Write-Host "::error::$line"
             }
           }
+          if ($code -ne 0 -and (Test-Path "build/release/__STRTimeWeatherSyncPlugin.cpp")) {
+            $gen = (Get-Content "build/release/__STRTimeWeatherSyncPlugin.cpp") -join " | "
+            Write-Host "::warning::Generated Plugin.cpp: $gen"
+          }
           exit $code
 
       - name: Package MO2-ready ZIP

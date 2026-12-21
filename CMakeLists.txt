@@ -101,7 +101,6 @@ if(MSVC)
         PRIVATE
             /W4
             /permissive-
-            /Zc:preprocessor
             /utf-8
     )
 endif()
