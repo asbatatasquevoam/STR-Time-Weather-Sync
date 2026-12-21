@@ -25,6 +25,10 @@ namespace STRWeatherSync {
 
         [[nodiscard]] std::size_t GetConnectedPeerCount() const;
         [[nodiscard]] bool IsRunning() const;
+        [[nodiscard]] SyncMode GetEffectiveMode() const;
+        [[nodiscard]] bool IsHostConnected() const;
+
+        static bool IsLocalSTRServerRunning();
 
     private:
         struct Impl;

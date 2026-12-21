@@ -14,7 +14,7 @@ set(MOD_VERSION_MAJOR "${CMAKE_MATCH_1}")
 set(MOD_VERSION_MINOR "${CMAKE_MATCH_2}")
 set(MOD_VERSION_PATCH "${CMAKE_MATCH_3}")
 set(MOD_VERSION_PRERELEASE "${CMAKE_MATCH_5}")
-set(MOD_PROTOCOL_VERSION 1)
+set(MOD_PROTOCOL_VERSION 2)
 
 project(
     STRTimeWeatherSync
@@ -85,6 +85,7 @@ target_link_libraries(
     PRIVATE
         spdlog::spdlog
         ws2_32
+        iphlpapi
 )
 
 target_compile_definitions(

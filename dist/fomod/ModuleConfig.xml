@@ -1,0 +1,93 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+    <moduleName>STR Time &amp; Weather Sync (v0.1.1-alpha.1)</moduleName>
+
+    <requiredInstallFiles>
+        <folder source="core\SKSE" destination="SKSE" priority="0" />
+        <file source="README.md" destination="README.md" priority="0" />
+        <file source="CHANGELOG.md" destination="CHANGELOG.md" priority="0" />
+    </requiredInstallFiles>
+
+    <installSteps order="Explicit">
+        <installStep name="Papel na Sessao (Host ou Player)">
+            <optionalFileGroups order="Explicit">
+                <group name="Escolha como este PC vai participar da sessao:" type="SelectExactlyOne">
+                    <plugins order="Explicit">
+                        <plugin name="Auto - Plug &amp; Play via ZeroTier (Recomendado)">
+                            <description>Configuracao totalmente automatica (zero edicao de .ini):
+
+- Se o SkyrimTogetherServer.exe estiver aberto neste PC, o mod inicia automaticamente como HOST.
+- Se nao estiver aberto, o mod inicia como PLAYER (Client) e descobre o IP do Host automaticamente na rede ZeroTier/LAN via UDP broadcast (porta 10579).
+- Jogando single-player (sem Host na rede), o mod fica em standby sem alterar o jogo.</description>
+                            <files>
+                                <file source="presets\auto\STRTimeWeatherSync.ini" destination="SKSE\Plugins\STRTimeWeatherSync.ini" priority="1" />
+                            </files>
+                            <typeDescriptor>
+                                <type name="Recommended" />
+                            </typeDescriptor>
+                        </plugin>
+
+                        <plugin name="Host (Lider / Dono do Servidor)">
+                            <description>Forca este PC a operar sempre como HOST de Clima, Tempo e Calendario.
+
+- Escuta em 0.0.0.0:10579 (inclui automaticamente a rede ZeroTier).
+- Responde automaticamente aos broadcasts de descoberta dos Players e transmite clima, transicao ENB, hora, calendario e vento.
+- Dica: marque tambem o script de Firewall na proxima tela caso o Firewall do Windows bloqueie a porta UDP 10579.</description>
+                            <files>
+                                <file source="presets\host\STRTimeWeatherSync.ini" destination="SKSE\Plugins\STRTimeWeatherSync.ini" priority="1" />
+                            </files>
+                            <typeDescriptor>
+                                <type name="Optional" />
+                            </typeDescriptor>
+                        </plugin>
+
+                        <plugin name="Player / Client (Entrando na Sessao do Host)">
+                            <description>Forca este PC a operar como PLAYER (Client).
+
+- Busca automaticamente o Host na rede ZeroTier/LAN via UDP broadcast na porta 10579 (nao precisa digitar IP!).
+- Caso prefira fixar o IP manualmente depois, basta editar HostIP em SKSE\Plugins\STRTimeWeatherSync.ini.</description>
+                            <files>
+                                <file source="presets\client\STRTimeWeatherSync.ini" destination="SKSE\Plugins\STRTimeWeatherSync.ini" priority="1" />
+                            </files>
+                            <typeDescriptor>
+                                <type name="Optional" />
+                            </typeDescriptor>
+                        </plugin>
+                    </plugins>
+                </group>
+            </optionalFileGroups>
+        </installStep>
+
+        <installStep name="Opcoes Adicionais (Firewall e Log)">
+            <optionalFileGroups order="Explicit">
+                <group name="Extras opcionais:" type="SelectAny">
+                    <plugins order="Explicit">
+                        <plugin name="Script de liberacao do Firewall do Windows (UDP 10579)">
+                            <description>Instala o script Tools\allow_firewall_udp.ps1 dentro da pasta do mod.
+
+Recomendado principalmente no PC do Host: execute como Administrador se os Players nao conseguirem descobrir ou receber pacotes do Host pela rede ZeroTier.</description>
+                            <files>
+                                <file source="options\tools\allow_firewall_udp.ps1" destination="Tools\allow_firewall_udp.ps1" priority="2" />
+                            </files>
+                            <typeDescriptor>
+                                <type name="Recommended" />
+                            </typeDescriptor>
+                        </plugin>
+
+                        <plugin name="Ativar Debug Logging (Recomendado para testes Alpha)">
+                            <description>Ativa o modo de log detalhado sem precisar editar o .ini.
+
+Registra cada pacote enviado/recebido, troca de clima, percentual de transicao ENB e ajuste de hora em:
+Documents\My Games\Skyrim Special Edition\SKSE\STRTimeWeatherSync.log</description>
+                            <files>
+                                <file source="options\debug\STRTimeWeatherSync_Debug.flag" destination="SKSE\Plugins\STRTimeWeatherSync_Debug.flag" priority="2" />
+                            </files>
+                            <typeDescriptor>
+                                <type name="Optional" />
+                            </typeDescriptor>
+                        </plugin>
+                    </plugins>
+                </group>
+            </optionalFileGroups>
+        </installStep>
+    </installSteps>
+</config>

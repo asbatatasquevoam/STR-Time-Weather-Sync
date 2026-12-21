@@ -13,7 +13,9 @@ namespace STRWeatherSync::Protocol {
 
     enum class PacketType : std::uint8_t {
         ClientHello = 1,
-        WeatherTimeSnapshot = 2
+        WeatherTimeSnapshot = 2,
+        DiscoverHost = 3,
+        HostAnnounce = 4
     };
 
     enum SnapshotFlags : std::uint32_t {
@@ -63,6 +65,25 @@ namespace STRWeatherSync::Protocol {
 
         ClientHelloPacket() {
             header.packetType = static_cast<std::uint8_t>(PacketType::ClientHello);
+        }
+    };
+
+    struct DiscoverHostPacket {
+        PacketHeader header{};
+        std::uint32_t clientNonce{ 0 };
+
+        DiscoverHostPacket() {
+            header.packetType = static_cast<std::uint8_t>(PacketType::DiscoverHost);
+        }
+    };
+
+    struct HostAnnouncePacket {
+        PacketHeader header{};
+        std::uint16_t hostPort{ 10579 };
+        std::uint16_t reserved{ 0 };
+
+        HostAnnouncePacket() {
+            header.packetType = static_cast<std::uint8_t>(PacketType::HostAnnounce);
         }
     };
 
